@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan EMI Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:400px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    color:#333;
+    margin-bottom:20px;
+}
+
+.input-box{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    font-size:16px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    cursor:pointer;
+    color:white;
+}
+
+.calculate{
+    background:#2196F3;
+}
+
+.calculate:hover{
+    background:#0b7dda;
+}
+
+.reset{
+    background:#f44336;
+}
+
+.reset:hover{
+    background:#c62828;
+}
+
+.result{
+    margin-top:20px;
+    background:#f4f4f4;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.result h2{
+    color:#333;
+    margin-bottom:15px;
+}
+
+.result p{
+    font-size:18px;
+    margin:8px 0;
+}
+
+.result span{
+    color:#2196F3;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🏦 Loan EMI Calculator</h1>
+
+<div class="input-box">
+<label>Loan Amount (₹)</label>
+<input type="number" id="amount" placeholder="Enter Loan Amount">
+</div>
+
+<div class="input-box">
+<label>Interest Rate (%)</label>
+<input type="number" id="interest" placeholder="Enter Interest Rate">
+</div>
+
+<div class="input-box">
+<label>Loan Tenure (Years)</label>
+<input type="number" id="years" placeholder="Enter Loan Tenure">
+</div>
+
+<button class="calculate" onclick="calculateEMI()">Calculate EMI</button>
+
+<button class="reset" onclick="resetData()">Reset</button>
+
+<div class="result">
+
+<h2>Loan Details</h2>
+
+<p>Monthly EMI</p>
+<span id="emi">₹0</span>
+
+<p>Total Interest</p>
+<span id="interestAmount">₹0</span>
+
+<p>Total Payment</p>
+<span id="totalAmount">₹0</span>
+
+</div>
+
+</div>
+
+<script>
+
+function calculateEMI(){
+
+let P = parseFloat(document.getElementById("amount").value);
+let annualRate = parseFloat(document.getElementById("interest").value);
+let years = parseFloat(document.getElementById("years").value);
+
+if(P<=0 || annualRate<=0 || years<=0 || isNaN(P) || isNaN(annualRate) || isNaN(years)){
+    alert("Please enter valid values.");
+    return;
+}
+
+let R = annualRate / 12 / 100;
+let N = years * 12;
+
+let EMI = (P * R * Math.pow(1+R,N)) / (Math.pow(1+R,N)-1);
+
+let totalPayment = EMI * N;
+let totalInterest = totalPayment - P;
+
+document.getElementById("emi").innerHTML = "₹ " + EMI.toFixed(2);
+document.getElementById("interestAmount").innerHTML = "₹ " + totalInterest.toFixed(2);
+document.getElementById("totalAmount").innerHTML = "₹ " + totalPayment.toFixed(2);
+
+}
+
+function resetData(){
+
+document.getElementById("amount").value="";
+document.getElementById("interest").value="";
+document.getElementById("years").value="";
+
+document.getElementById("emi").innerHTML="₹0";
+document.getElementById("interestAmount").innerHTML="₹0";
+document.getElementById("totalAmount").innerHTML="₹0";
+
+}
+
+</script>
+
+</body>
+</html>
